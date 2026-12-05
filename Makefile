@@ -24,7 +24,7 @@ schemas/gschemas.compiled: schemas/org.gnome.shell.extensions.$(NAME).gschema.xm
 	glib-compile-schemas $(SCHEMA_DIR)
 
 translate:
-	xgettext --from-code=UTF-8 --join-existing --output=$(PO_DIR)/$(UUID).pot *.ts
+	xgettext --from-code=UTF-8 --join-existing --language=JavaScript --output=$(PO_DIR)/$(UUID).pot *.ts
 	for po in $(PO_DIR)/*.po; do \
 		msgmerge --update "$$po" $(PO_DIR)/$(UUID).pot; \
 	done
@@ -32,6 +32,7 @@ translate:
 pack: $(DIST_DIR)/extension.js translate schemas/gschemas.compiled
 	@cp -r po $(DIST_DIR)/
 	@cp -r schemas $(DIST_DIR)/
+	@cp -r icons $(DIST_DIR)/
 	@cp metadata.json $(DIST_DIR)/
 
 	mkdir -p $(BUILD_DIR)
@@ -39,6 +40,7 @@ pack: $(DIST_DIR)/extension.js translate schemas/gschemas.compiled
 		--force \
 		--out-dir $(BUILD_DIR) \
 		--podir $(PO_DIR) \
+		--extra-source=icons \
 		$(DIST_DIR)
 
 install: pack

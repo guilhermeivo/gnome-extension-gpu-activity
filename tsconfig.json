@@ -17,6 +17,7 @@
   "files": [
     "extension.ts",
     "prefs.ts",
-    "GpuMonitor.ts"
+    "GpuMonitor.ts",
+    "GpuIndicator.ts"
   ]
 }
