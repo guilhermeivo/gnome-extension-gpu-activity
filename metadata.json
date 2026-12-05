@@ -6,5 +6,6 @@
     "48"
   ],
   "url": "https://github.com/guilhermeivo/gpu-activity",
-  "gettext-domain": "gpu-activity@guilhermeivo.com.br"
+  "gettext-domain": "gpu-activity@guilhermeivo.com.br",
+  "settings-schema": "org.gnome.shell.extensions.gpu-activity"
 }

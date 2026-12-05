@@ -21,6 +21,22 @@ msgstr ""
 msgid "General"
 msgstr "General"
 
+#: prefs.js:21
+msgid "Appearance"
+msgstr "Appearance"
+
+#: prefs.js:22
+msgid "Configure the appearance of the extension"
+msgstr "Configure the appearance of the extension"
+
+#: prefs.js:27
+msgid "Show Indicator"
+msgstr "Show Indicator"
+
+#: prefs.js:28
+msgid "Whether to show the panel indicator"
+msgstr "Whether to show the panel indicator"
+
 #: extension.js:35 extension.js:34
 msgid "Indicator"
 msgstr "Indicator"
