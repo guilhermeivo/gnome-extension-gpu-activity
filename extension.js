@@ -19,6 +19,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import Gio from 'gi://Gio';
 import GObject from 'gi://GObject';
 import St from 'gi://St';
 
@@ -47,12 +48,22 @@ export default class GPUActivityExtension extends Extension {
     }
 
     enable() {
+        this._settings = this.getSettings();
+
         this._indicator = new Indicator();
         Main.panel.addToStatusArea(this.uuid, this._indicator);
+
+        this._settings.bind('show-indicator', this._indicator, 'visible', Gio.SettingsBindFlags.DEFAULT);
+
+        this._settings.connect('changed::show-indicator', (settings, key) => {
+            console.debug(`${key} = ${settings.get_value(key).print(true)}`);
+        });
     }
 
     disable() {
         this._indicator?.destroy();
         this._indicator = null;
+
+        this._settings = null;
     }
 }

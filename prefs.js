@@ -20,6 +20,7 @@
  */
 
 import Adw from 'gi://Adw';
+import Gio from 'gi://Gio';
 
 import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
@@ -36,5 +37,20 @@ export default class GPUActivityPreferences extends ExtensionPreferences {
             icon_name: 'dialog-information-symbolic',
         });
         window.add(page);
+        
+        const group = new Adw.PreferencesGroup({
+            title: _('Appearance'),
+            description: _('Configure the appearance of the extension'),
+        });
+        page.add(group);
+
+        const row = new Adw.SwitchRow({
+            title: _('Show Indicator'),
+            subtitle: _('Whether to show the panel indicator'),
+        });
+        group.add(row);
+
+        window._settings = this.getSettings();
+        window._settings.bind('show-indicator', row, 'active', Gio.SettingsBindFlags.DEFAULT);
     }
 }
