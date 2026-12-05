@@ -1,0 +1,5 @@
+build/
+dist/
+schemas/gschemas.compiled
+*.po~
+*.pot~
