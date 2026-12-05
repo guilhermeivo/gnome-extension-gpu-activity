@@ -7,5 +7,7 @@
   ],
   "url": "https://github.com/guilhermeivo/gpu-activity",
   "gettext-domain": "gpu-activity@guilhermeivo.com.br",
-  "settings-schema": "org.gnome.shell.extensions.gpu-activity"
+  "settings-schema": "org.gnome.shell.extensions.gpu-activity",
+  "version": 1,
+  "version-name": "1.0.0"
 }
