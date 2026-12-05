@@ -4,5 +4,6 @@
   "uuid": "gpu-activity@guilhermeivo.com.br",
   "shell-version": [
     "48"
-  ]
+  ],
+  "url": "https://github.com/guilhermeivo/gpu-activity"
 }
