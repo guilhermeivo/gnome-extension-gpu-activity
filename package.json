@@ -1,0 +1,24 @@
+{
+  "name": "gpu-activity",
+  "version": "1.0.0",
+  "description": "Show GPU activity on the device",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guilhermeivo/gpu-activity.git"
+  },
+  "author": "Guilherme Ivo Bozi",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/guilhermeivo/gpu-activity#readme",
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@girs/gjs": "^5.6.0",
+    "@girs/gnome-shell": "^51.0.1"
+  }
+}
