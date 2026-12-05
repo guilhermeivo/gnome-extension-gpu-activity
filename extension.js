@@ -40,6 +40,12 @@ class Indicator extends PanelMenu.Button {
 });
 
 export default class GPUActivityExtension extends Extension {
+    constructor(metadata) {
+        super(metadata);
+
+        this.initTranslations();
+    }
+
     enable() {
         this._indicator = new Indicator();
         Main.panel.addToStatusArea(this.uuid, this._indicator);
