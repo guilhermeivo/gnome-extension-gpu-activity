@@ -1,0 +1,8 @@
+{
+  "name": "GPU Activity",
+  "description": "Show GPU activity on the device",
+  "uuid": "gpu-activity@guilhermeivo.com.br",
+  "shell-version": [
+    "48"
+  ]
+}
