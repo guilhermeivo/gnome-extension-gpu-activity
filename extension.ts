@@ -20,8 +20,6 @@
  */
 
 import Gio from 'gi://Gio';
-import GObject from 'gi://GObject';
-import St from 'gi://St';
 
 import {
     Extension,
@@ -29,25 +27,15 @@ import {
     gettext as _
 } from 'resource:///org/gnome/shell/extensions/extension.js';
 
-import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
-
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-const Indicator = GObject.registerClass(
-class Indicator extends PanelMenu.Button {
-    _init() {
-        super._init(0.0, _('Indicator'));
-
-        this.add_child(new St.Icon({
-            icon_name: 'face-smile-symbolic',
-            style_class: 'system-status-icon',
-        }));
-    }
-});
+import GpuMonitor from './GpuMonitor.js';
+import GpuIndicator from './GpuIndicator.js';
 
 export default class GPUActivityExtension extends Extension {
-    private _settings?: Gio.Settings
-    private _indicator: InstanceType<typeof Indicator> | null = null;
+    private _settings?: Gio.Settings | null = null;
+    private _indicator: InstanceType<typeof GpuIndicator> | null = null;
+    private _monitor: GpuMonitor | null = null;
 
     constructor(metadata: ExtensionMetadata) {
         super(metadata);
@@ -58,8 +46,14 @@ export default class GPUActivityExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
 
-        this._indicator = new Indicator();
+        this._indicator = new GpuIndicator(0.0, this.metadata.name);
         Main.panel.addToStatusArea(this.uuid, this._indicator);
+
+        this._monitor = new GpuMonitor((status) => {
+            this._indicator?.updateStatus(status);
+        });
+
+        this._monitor.start();
 
         this._settings.bind('show-indicator', this._indicator, 'visible', Gio.SettingsBindFlags.DEFAULT);
 
@@ -69,6 +63,9 @@ export default class GPUActivityExtension extends Extension {
     }
 
     disable() {
+        this._monitor?.stop();
+        this._monitor = null;
+
         this._indicator?.destroy();
         this._indicator = null;
 

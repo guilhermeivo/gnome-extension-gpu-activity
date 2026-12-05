@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gpu-activity 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 16:55-0300\n"
+"POT-Creation-Date: 2026-12-05 20:27-0300\n"
 "PO-Revision-Date: 2026-12-05 00:34-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language: en_US\n"
@@ -17,26 +17,38 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: prefs.js:15
+#: prefs.js:15 prefs.ts:44
 msgid "General"
 msgstr "General"
 
-#: prefs.js:21
+#: prefs.js:21 prefs.ts:50
 msgid "Appearance"
 msgstr "Appearance"
 
-#: prefs.js:22
+#: prefs.js:22 prefs.ts:51
 msgid "Configure the appearance of the extension"
 msgstr "Configure the appearance of the extension"
 
-#: prefs.js:27
+#: prefs.js:27 prefs.ts:56
 msgid "Show Indicator"
 msgstr "Show Indicator"
 
-#: prefs.js:28
+#: prefs.js:28 prefs.ts:57
 msgid "Whether to show the panel indicator"
 msgstr "Whether to show the panel indicator"
 
 #: extension.js:35 extension.js:34
 msgid "Indicator"
 msgstr "Indicator"
+
+#: extension.ts:155 GpuIndicator.ts:57
+msgid "GPU Active"
+msgstr "GPU Active"
+
+#: extension.ts:159 GpuIndicator.ts:61
+msgid "GPU Suspended"
+msgstr "GPU Suspended"
+
+#: extension.ts:163 GpuIndicator.ts:65
+msgid "Unknown state"
+msgstr "Unknown state"
