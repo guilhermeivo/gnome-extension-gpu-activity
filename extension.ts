@@ -1,4 +1,4 @@
-/* extension.js
+/* extension.ts
  *
  * GPU Activity: Show GPU activity on the device
  * Copyright (C) 2026 Guilherme Ivo Bozi
@@ -23,7 +23,12 @@ import Gio from 'gi://Gio';
 import GObject from 'gi://GObject';
 import St from 'gi://St';
 
-import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {
+    Extension,
+    ExtensionMetadata,
+    gettext as _
+} from 'resource:///org/gnome/shell/extensions/extension.js';
+
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -41,7 +46,10 @@ class Indicator extends PanelMenu.Button {
 });
 
 export default class GPUActivityExtension extends Extension {
-    constructor(metadata) {
+    private _settings?: Gio.Settings
+    private _indicator: InstanceType<typeof Indicator> | null = null;
+
+    constructor(metadata: ExtensionMetadata) {
         super(metadata);
 
         this.initTranslations();
@@ -64,6 +72,6 @@ export default class GPUActivityExtension extends Extension {
         this._indicator?.destroy();
         this._indicator = null;
 
-        this._settings = null;
+        this._settings = undefined;
     }
 }

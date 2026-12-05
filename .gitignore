@@ -3,3 +3,4 @@ dist/
 schemas/gschemas.compiled
 *.po~
 *.pot~
+node_modules/

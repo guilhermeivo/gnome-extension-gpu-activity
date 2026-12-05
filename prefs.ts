@@ -1,4 +1,4 @@
-/* prefs.js
+/* prefs.ts
  *
  * GPU Activity: Show GPU activity on the device
  * Copyright (C) 2026 Guilherme Ivo Bozi
@@ -22,16 +22,24 @@
 import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';
 
-import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {
+    ExtensionPreferences,
+    ExtensionMetadata,
+    gettext as _
+} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 export default class GPUActivityPreferences extends ExtensionPreferences {
-    constructor(metadata) {
+    private _settings?: Gio.Settings;
+
+    constructor(metadata: ExtensionMetadata) {
         super(metadata);
 
         this.initTranslations();
     }
 
-    fillPreferencesWindow(window) {
+    // @ts-ignore: Adw.PreferencesWindow it is deprecated in Libadwaita, but it
+    // is still the GNOME Shell standard
+    async fillPreferencesWindow(window: Adw.PreferencesWindow): Promise<void> {
         const page = new Adw.PreferencesPage({
             title: _('General'),
             icon_name: 'dialog-information-symbolic',
@@ -50,7 +58,9 @@ export default class GPUActivityPreferences extends ExtensionPreferences {
         });
         group.add(row);
 
-        window._settings = this.getSettings();
-        window._settings.bind('show-indicator', row, 'active', Gio.SettingsBindFlags.DEFAULT);
+        this._settings = this.getSettings();
+        this._settings.bind('show-indicator', row, 'active', Gio.SettingsBindFlags.DEFAULT);
+
+        return Promise.resolve();
     }
 }
