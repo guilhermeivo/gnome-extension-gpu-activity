@@ -2,6 +2,23 @@
 
 > A GNOME Shell extension[^1] that adds an indicator to the top bar showing whether your GPU is active.
 
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="icons/active-icon.svg" width="200"><br>
+      GPU Active
+    </td>
+    <td align="center">
+      <img src="icons/suspended-icon.svg" width="200"><br>
+      GPU Suspended
+    </td>
+    <td align="center">
+      <img src="icons/unknown-icon.svg" width="200"><br>
+      Unknown state
+    </td>
+  </tr>
+</table>
+
 On laptops with a dedicated GPU, it isn't always obvious when the card is powered on, which affects battery life, temperature and fan noise. This extension keeps that information in view, with an icon that changes according to the GPU state.
 
 The idea was inspired by the GPU indicators in NVIDIA's software for Windows (such as NVIDIA Optimus), which let users know when the dedicated GPU was in use, and by the hardware component icons NVIDIA used in those programs. The original icons were created by designer [Krystal Higgins](https://www.kryshiggins.com/nvidia-component-icons/) and are © NVIDIA. **None of them are used, copied or redistributed in this repository**. All icons in this project were drawn from scratch and are licensed together with the rest of the code.
