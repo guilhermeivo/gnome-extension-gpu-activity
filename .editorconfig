@@ -12,7 +12,7 @@ indent_size = 2
 indent_style = space
 indent_size = 4
 
-[*.{json,css,scss,less}]
+[*.{json,yml,yaml,css,scss,less}]
 indent_style = space
 indent_size = 2
 
