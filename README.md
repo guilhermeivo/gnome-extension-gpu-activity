@@ -1,4 +1,4 @@
-# GPU Activity
+# Gnome Shell GPU Activity
 
 > A GNOME Shell extension[^1] that adds an indicator to the top bar showing whether your GPU is active.
 
