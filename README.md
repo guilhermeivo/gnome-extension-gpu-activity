@@ -8,7 +8,9 @@ The idea was inspired by the GPU indicators in NVIDIA's software for Windows (su
 
 ## License
 
-This project is licensed under the **GNU General Public License v3.0 or later**. See the [COPYING](COPYING) file for the full text.
+This project's source code is licensed under the **GNU General Public License v3.0 or later**. See the [COPYING](COPYING) file for the full text.
+
+The assets inside the [`icons/`](icons/) directory are licensed under the **Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)** license. See [icons/LICENSE](icons/LICENSE) for details.
 
 ## Disclaimer
 
